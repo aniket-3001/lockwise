@@ -1,0 +1,15 @@
+# Each behavioural claim in the docs maps to a test or evidence record (RULE-18).
+[[claim]]
+id = "CL-001"
+text = "Error codes are unique and every code resolves to a registry entry."
+test = "tests/test_errors.py::test_codes_unique"
+
+[[claim]]
+id = "CL-002"
+text = "docs/15-error-catalogue.md is generated from the registry and never stale."
+test = "tests/test_errors.py::test_generated_doc_is_current"
+
+[[claim]]
+id = "CL-003"
+text = "Packages import only from their own layer or lower."
+test = "tests/test_gates.py::test_dependency_direction_clean"

@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lockwise"
+version = "0.0.1"
+description = "Measured consequence reports and verified safe plans for PostgreSQL migrations"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+  "pgparse==1.0.3",   # BSD-3 wrapper of libpg_query (PostgreSQL 17 grammar); see docs/16 D-01
+  "typer>=0.12",
+  "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6", "ruff>=0.6", "mypy>=1.11", "coverage>=7"]
+
+[project.scripts]
+lockwise = "lockwise.cli.main:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "tools"]
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+[tool.ruff.lint.per-file-ignores]
+"src/lockwise/errors.py" = ["E501"]  # registry strings and generated markdown
+
+[tool.mypy]
+strict = true
+files = ["src", "tools", "tests"]
+[[tool.mypy.overrides]]
+module = ["pgparse"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["server: needs a container runtime"]
