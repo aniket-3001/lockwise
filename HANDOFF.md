@@ -89,12 +89,12 @@ Windows 11; Python 3.11.0 and 3.9 pre-installed; **I installed Python 3.12.10 vi
 - Statements about PostgreSQL behaviour in the docs (which ALTERs rewrite, which version skips scans for `SET NOT NULL`, `DETACH PARTITION CONCURRENTLY` introduced in PG 14, the claim that no supported version rewrites for a constant `ADD COLUMN` default, identity-column rewrite) are **hypotheses until probed**; the whole product's point is to replace them with observed evidence. In particular AC-02 uses target 13 vs 16 for `DETACH ... CONCURRENTLY` and is to be re-chosen at M3b if the catalogue shows a better case.
 - The community-supported version set and whether PostgreSQL 18 is the newest stable were not looked up; the docs call PG 17 the parser ceiling only.
 - CI has never executed; mutation testing (`mutmut`, Linux only) and `hypothesis` are declared but unused; container fixture and the `claims`/`make` commands beyond `run.py` do not exist yet.
-- Package licence is declared `MIT` in `pyproject.toml` but there is **no LICENSE file yet**: confirm the licence choice with the user and add the file.
+- Licence: MIT (declared in `pyproject.toml`, `LICENSE` file added, copyright Aniket Gupta 2026). Resolved.
 - Example in docs/06 uses placeholder CAT ids and numbers.
 
 ## 11. Next steps (suggested order)
 1. Confirm the repo is on GitHub, clone on the new machine, recreate the venv and the pgparse build (section 8), run `python tools/run.py all`.
-2. Add a `LICENSE` file once the user confirms the licence.
+2. (Done) `LICENSE` added; quality gates re-run green after the final edits.
 3. **M1**: `splitter` (statement boundaries; dollar quotes, nested comments, `COPY ... FROM stdin` data, `psql` meta-commands, positions for `LW-I001`/`LW-I005`), `parser` wrapper producing typed statement objects with syntax-error line/column, `classify` (shape key + factor vector extraction), support-matrix data and generator (docs/08 becomes generated, RULE-21). Exit check: corpus parses; unsupported shapes yield `UNKNOWN`. Follow TDD and the project rules (RULE-17: expected values from real servers, not recorded output).
 4. M2 (probe harness, container fixture, L0 known-answer suite) then M3 (vertical slice) and the second design audit.
 5. Consider recording rule-id/severity data as code registries (like `errors.py`) so docs 07/08 can be generated too.
